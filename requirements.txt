@@ -1,0 +1,7 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+pydantic>=2.10,<3
+httpx>=0.28,<1
+fastmcp>=2.14,<3
+mcp>=1.9,<2
+agntid-sdk @ git+https://github.com/AGNTID-AI/agntid-python.git@69556717061960ca610051076f341288412ee50d
