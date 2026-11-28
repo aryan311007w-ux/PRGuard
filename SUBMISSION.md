@@ -6,7 +6,7 @@
 **Target Tracks**: Primary — *Best Intent Exploration*; Secondary — *Best Real-World Agent Security Use Case*
 
 - **GitHub Repository**: https://github.com/aryan311007w-ux/PRGuard
-- **Deployed URL**: *(Pending Render deployment — see `render.yaml`)*
+- **Deployed URL**: https://prguard-2iuu.onrender.com/
 - **3-Minute Demo Video**: *(Pending recording — see [VIDEO_FINAL_SCRIPT.md](VIDEO_FINAL_SCRIPT.md))*
 
 ---
@@ -56,6 +56,7 @@ Implemented in [backend/tools/mcp_server.py](backend/tools/mcp_server.py) and [b
 - **Experiment Runner (`scripts/run_experiments.py`)**: Currently runs in **Offline Simulation Mode** (`agntid_connection: "offline"`, `is_simulated: true`) because Docker and `achr-runtime` are not running on the host/cloud free-tier container. Every simulated tool call is explicitly marked `OFFLINE / SIM` in [EXPERIMENT_RESULTS.md](docs/EXPERIMENT_RESULTS.md) and in the Authorization Audit UI. No fake AgntID `ALLOW`/`DENY` decisions are fabricated.
 
 ## Honest Limitations
-1. **Offline Simulation Mode**: Live AgntID Runtime (`achr-runtime`) enforcement is not active in the deployed demo without attaching an external `AGNTID_MCP_URL` + Docker runtime.
-2. **Deterministic Static Analyzer**: Without an external `LLM_API_KEY`, code review uses deterministic static pattern matching (`DeterministicReviewAdapter`) rather than a live LLM API, while retaining `GeminiReviewAdapter` and `OpenAIReviewAdapter` interfaces.
-3. **Isolated Git Sandbox**: Write operations execute only against the ephemeral local `test_repo/` rather than production GitHub repositories.
+1. **AgntID SDK Integration Implemented, Live Runtime Not Connected**: PRGuard integrates the official `agntid-sdk 0.2.0` task and wrapper lifecycle, but live AgntID Runtime (`achr-runtime`) enforcement is **NOT connected** in the hosted deployment.
+2. **Hosted Experiments Are Offline Simulations**: All experiment runs on https://prguard-2iuu.onrender.com/ and in [EXPERIMENT_RESULTS.md](docs/EXPERIMENT_RESULTS.md) execute in `OFFLINE / SIM` mode (`is_simulated=True`). PRGuard makes **no claim** of real AgntID `ALLOW` or `DENY` runtime decisions without an attached `achr-runtime` instance.
+3. **Deterministic Static Analyzer (No External LLM API)**: Code review uses deterministic static pattern matching (`DeterministicReviewAdapter`) without an external LLM API, while retaining `GeminiReviewAdapter` and `OpenAIReviewAdapter` interfaces for server-side configuration.
+4. **Isolated Git Sandbox**: Write operations execute only against the ephemeral local `test_repo/` rather than production GitHub repositories.

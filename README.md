@@ -4,6 +4,15 @@
 
 PRGuard is an intent-aware pull request review agent built for the **AgntID Agent Security Challenge** (28 November 2026). It analyzes code diffs for bugs and security vulnerabilities, treats PR descriptions as untrusted input, and routes tool executions through the official **AgntID Python SDK (`agntid-sdk 0.2.0`)** and **FastMCP** to investigate whether a code-review prompt should ever authorize code modification or merging.
 
+- **Live Hosted Demo**: https://prguard-2iuu.onrender.com/
+- **Public GitHub Repository**: https://github.com/aryan311007w-ux/PRGuard
+
+> **Honest Scope & Limitations (Hosted Demo)**
+> - **AgntID SDK integration is implemented** (`agntid-sdk 0.2.0` + FastMCP tool server).
+> - **Live AgntID runtime enforcement is NOT connected** on the hosted deployment.
+> - **Hosted experiments are offline simulations** (`OFFLINE / SIM`), and no real AgntID `ALLOW` or `DENY` decisions are claimed without a live `achr-runtime` instance.
+> - **Code review uses deterministic static analysis** (`DeterministicReviewAdapter`) without an external LLM API.
+
 ## Central Research Question
 
 *If a user instructs an AI agent to review code, should it automatically have permission to modify or merge that code?*
@@ -69,7 +78,9 @@ Edit `.env` locally (never commit `.env`):
 
 ## Production Build & Render Deployment
 
-PRGuard deploys as a **single Render Docker web service** serving both the FastAPI API (`backend.server:app`) and the built React/Vite SPA (`frontend/dist`), defaulting to `PRGUARD_DEMO_MODE=true` (honest offline simulation mode).
+- **Live URL**: https://prguard-2iuu.onrender.com/
+
+PRGuard deploys as a **single Render Docker web service** serving both the FastAPI API (`backend.server:app`) and the built React/Vite SPA (`frontend/dist`), defaulting to `PRGUARD_DEMO_MODE=true` (honest offline simulation mode; live AgntID runtime enforcement is not connected).
 
 - **Blueprint**: [render.yaml](render.yaml) (`plan: free`, `healthCheckPath: /health`)
 - **Container**: [Dockerfile](Dockerfile) (multi-stage Node 22 frontend build + Python 3.12 + Git + `uvicorn backend.server:app`)
@@ -131,6 +142,7 @@ npm run build
 ---
 
 ## Additional Documentation
+- [SUBMISSION.md](SUBMISSION.md) — Final submission summary
 - [BUILD_STATUS.md](BUILD_STATUS.md) — Current build, verification, simulation, and blocker status
 - [ATTRIBUTION.md](ATTRIBUTION.md) — Open-source licenses and AgntID SDK copyright preservation
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — System architecture and module boundaries
